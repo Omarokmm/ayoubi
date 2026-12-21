@@ -104,4 +104,58 @@ gsap.from('.nav__logo, .nav__toggle', {opacity:0, duration: 2, delay: 1.5, y: 25
 gsap.from('.nav__item', {opacity:0, duration: 2, delay: 1.8, y: 25, ease:'expo.out', stagger: .2});
 gsap.from('.home__social-icon', {opacity: 0, duration: 2.5, delay: 2.3, y: 25, ease:'expo.out', stagger: .2})
 
+/*===== PORTFOLIO IMAGE PREVIEW =====*/
+const portfolio = document.querySelector('.portfolio__container')
+const portfolioModal = document.querySelector('.portfolio-modal')
+const portfolioModalImage = document.querySelector('.portfolio-modal__image')
+const portfolioModalFrame = document.querySelector('.portfolio-modal__frame')
+const portfolioModalClose = document.querySelector('.portfolio-modal__close')
 
+if (portfolio && portfolioModal && portfolioModalImage && portfolioModalFrame && portfolioModalClose) {
+    const closePortfolioModal = () => {
+        portfolioModal.close()
+        portfolioModalFrame.removeAttribute('src')
+        portfolioModal.classList.remove('portfolio-modal--html')
+    }
+
+    portfolio.querySelectorAll('.portfolio__img').forEach(image => {
+        const link = image.closest('a')
+        if (link) {
+            link.href = image.src
+            link.setAttribute('aria-label', 'View larger image')
+        }
+    })
+
+    portfolio.addEventListener('click', event => {
+        const image = event.target.closest('.portfolio__img')
+        if (!image) return
+
+        event.preventDefault()
+        portfolioModalImage.src = image.src
+        portfolioModalImage.alt = image.alt || 'Expanded portfolio image'
+        portfolioModalFrame.removeAttribute('src')
+        portfolioModal.classList.remove('portfolio-modal--html')
+        portfolioModal.showModal()
+    })
+
+    portfolio.querySelectorAll('.portfolio__preview-button').forEach(button => {
+        button.addEventListener('click', () => {
+            const preview = button.parentElement.querySelector('.portfolio__preview')
+            if (!preview) return
+
+            portfolioModalImage.removeAttribute('src')
+            portfolioModal.classList.add('portfolio-modal--html')
+            portfolioModalFrame.src = preview.src
+            portfolioModal.showModal()
+        })
+    })
+
+    portfolioModalClose.addEventListener('click', closePortfolioModal)
+    portfolioModal.addEventListener('cancel', event => {
+        event.preventDefault()
+        closePortfolioModal()
+    })
+    portfolioModal.addEventListener('click', event => {
+        if (event.target === portfolioModal) closePortfolioModal()
+    })
+}
