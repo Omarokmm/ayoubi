@@ -145,7 +145,9 @@ if (portfolio && portfolioModal && portfolioModalImage && portfolioModalFrame &&
 
             portfolioModalImage.removeAttribute('src')
             portfolioModal.classList.add('portfolio-modal--html')
-            portfolioModalFrame.src = preview.src
+            const fullPreviewUrl = new URL(preview.src)
+            fullPreviewUrl.searchParams.delete('portfolio-preview')
+            portfolioModalFrame.src = fullPreviewUrl.href
             portfolioModal.showModal()
         })
     })
